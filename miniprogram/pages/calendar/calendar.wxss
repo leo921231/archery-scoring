@@ -1,0 +1,337 @@
+/* pages/calendar/calendar.wxss */
+.calendar-page {
+  padding: 24rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 头部 */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 28rpx;
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 32rpx;
+}
+
+.nav-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #555;
+}
+
+.nav-btn:active { background: #e0e0e0; }
+
+.month-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.month-title .year {
+  font-size: 28rpx;
+  color: #888;
+  font-weight: 500;
+}
+
+.month-title .month {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.today-btn {
+  padding: 12rpx 28rpx;
+  background: linear-gradient(135deg, #2d8cf0 0%, #1976d2 100%);
+  color: #fff;
+  font-size: 26rpx;
+  border-radius: 32rpx;
+}
+
+/* 日历卡片 */
+.calendar-card {
+  padding: 24rpx 20rpx;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 12rpx;
+}
+
+.weekday {
+  text-align: center;
+  padding: 12rpx 0;
+  font-size: 26rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.weekday.weekend { color: #e74c3c; }
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8rpx;
+}
+
+.day-cell {
+  aspect-ratio: 1 / 1.1;
+  border-radius: 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rpx 4rpx;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.day-cell.empty { background: transparent; }
+
+.day-cell:not(.empty) {
+  background: #fafafa;
+}
+
+.day-number {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.2;
+}
+
+.day-cell.has-data {
+  background: #eaf4ff;
+}
+
+.day-cell.has-data .day-number {
+  color: #1976d2;
+}
+
+.day-cell.today {
+  background: #fff3e0;
+}
+
+.day-cell.today .day-number {
+  color: #f57c00;
+  font-weight: 700;
+}
+
+.day-cell.selected {
+  background: linear-gradient(135deg, #2d8cf0 0%, #1976d2 100%) !important;
+  box-shadow: 0 6rpx 16rpx rgba(45, 140, 240, 0.35);
+}
+
+.day-cell.selected .day-number,
+.day-cell.selected .day-arrows {
+  color: #fff !important;
+}
+
+.day-info {
+  margin-top: 4rpx;
+}
+
+.day-arrows {
+  font-size: 18rpx;
+  color: #1976d2;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* 图例 */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 32rpx;
+  margin-top: 24rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: 22rpx;
+  color: #999;
+}
+
+.legend-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 6rpx;
+}
+
+.legend-dot.has-data { background: #eaf4ff; border: 1rpx solid #b3d4fc; }
+.legend-dot.today { background: #fff3e0; border: 1rpx solid #ffcc80; }
+.legend-dot.selected { background: #2d8cf0; }
+
+/* 底部面板 */
+.mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 100;
+}
+
+.session-panel {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 60vh;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  z-index: 101;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.panel-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-date {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.panel-count {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.panel-close {
+  font-size: 52rpx;
+  color: #bbb;
+  line-height: 1;
+  padding: 0 12rpx;
+}
+
+.session-scroll {
+  flex: 1;
+  padding: 16rpx 24rpx 32rpx;
+}
+
+.empty-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  background: #fafafa;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  border: 1rpx solid #f0f0f0;
+}
+
+.session-item:active { background: #f5f5f5; }
+
+.session-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.session-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.session-time {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.session-tags {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  background: #eef2ff;
+  color: #3f51b5;
+  border-radius: 20rpx;
+}
+
+.session-score-block {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.session-score-block .score-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.session-score-block .score-value {
+  font-size: 44rpx;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.session-score-block .score-value.good { color: #e74c3c; }
+.session-score-block .score-value.normal { color: #333; }
+
+.session-score-block .score-target {
+  font-size: 22rpx;
+  color: #aaa;
+  margin-top: 2rpx;
+}
+
+.session-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+  margin-left: 12rpx;
+}

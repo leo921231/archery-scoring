@@ -1,0 +1,117 @@
+<!--pages/training/training.wxml-->
+<view class="training-page">
+
+  <!-- 顶部分数栏 -->
+  <view class="score-bar">
+    <view class="score-item">
+      <view class="score-label">目标分数</view>
+      <view class="score-value target">{{targetScore}}</view>
+    </view>
+    <view class="score-divider"></view>
+    <view class="score-item">
+      <view class="score-label">当前分数</view>
+      <view class="score-value current {{currentScore >= targetScore ? 'achieved' : ''}}">{{currentScore}}</view>
+    </view>
+    <view class="score-divider"></view>
+    <view class="score-item">
+      <view class="score-label">已射箭数</view>
+      <view class="score-value arrows">{{totalArrowsShot}}</view>
+    </view>
+  </view>
+
+  <!-- 已完成的箭组记录 -->
+  <scroll-view wx:if="{{completedGroups.length > 0}}" class="history-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="history-list">
+      <view class="history-group" wx:for="{{completedGroups}}" wx:key="group_index">
+        <view class="history-group-header">
+          <text class="history-group-title">第 {{item.group_index}} 组</text>
+          <text class="history-group-score {{item.group_score > 0 ? 'positive' : item.group_score < 0 ? 'negative' : 'zero'}}">
+            {{item.group_score > 0 ? '+' : ''}}{{item.group_score}}
+          </text>
+        </view>
+        <view class="history-arrows">
+          <block wx:for="{{item.scores}}" wx:for-item="arrow" wx:key="index">
+            <view class="arrow-cell filled score-{{arrow}}">{{arrow}}</view>
+          </block>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view style="flex: 1;"></view>
+
+  <!-- 当前组 -->
+  <view class="current-group card">
+    <view class="current-group-header">
+      <view class="section-title">第 {{currentGroupIndex}} 组</view>
+      <view class="current-group-tools">
+        <text class="clear-btn" bindtap="onClearGroup">清空</text>
+      </view>
+    </view>
+
+    <!-- 箭的方块 -->
+    <view class="arrows-grid">
+      <block wx:for="{{currentArrows}}" wx:key="index">
+        <view
+          class="arrow-cell {{item ? 'filled score-' + item : 'empty'}} {{selectedArrowIndex === index ? 'selected' : ''}}"
+          data-index="{{index}}"
+          bindtap="onArrowTap"
+        >
+          <text wx:if="{{item}}">{{item}}</text>
+          <text wx:else class="arrow-number">{{index + 1}}</text>
+        </view>
+      </block>
+    </view>
+
+    <!-- 本组预览分数 -->
+    <view class="preview-score">
+      <text>本组得分：</text>
+      <text class="preview-value">{{currentArrows}}</text>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-row">
+      <button class="btn-secondary submit-btn" bindtap="onSubmitGroup">提交本组</button>
+    </view>
+  </view>
+
+  <!-- 底部结束按钮 -->
+  <view class="end-section">
+    <button class="btn-danger end-btn" bindtap="onEndTraining">结束本次训练</button>
+  </view>
+
+</view>
+
+<!-- 分数输入板 -->
+<view class="pad-mask" wx:if="{{showScorePad}}" bindtap="onClosePad">
+  <view class="pad-content" catchtap="stopPropagation">
+    <view class="pad-header">
+      <text class="pad-title">选择第 {{selectedArrowIndex + 1}} 箭的分数</text>
+      <text class="pad-close" bindtap="onClosePad">×</text>
+    </view>
+    <view class="pad-grid">
+      <view
+        wx:for="{{scoreOptions}}"
+        wx:key="*this"
+        class="pad-btn score-{{item}}"
+        data-score="{{item}}"
+        bindtap="onScoreSelect"
+      >{{item}}</view>
+    </view>
+    <view class="pad-actions">
+      <button class="btn-danger pad-delete-btn" bindtap="onDeleteScore">删除此项</button>
+    </view>
+  </view>
+</view>
+
+<!-- 结束确认弹窗 -->
+<view class="modal-mask" wx:if="{{showConfirm}}" bindtap="onCancelEnd">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-title">确认结束训练？</view>
+    <view class="modal-desc">未提交的当前组数据不会保存</view>
+    <view class="modal-buttons">
+      <button class="btn-secondary modal-btn" bindtap="onCancelEnd">继续训练</button>
+      <button class="btn-primary modal-btn" bindtap="onConfirmEnd">结束训练</button>
+    </view>
+  </view>
+</view>

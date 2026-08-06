@@ -1,0 +1,70 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="hero">
+    <view class="hero-title">射箭记分系统</view>
+    <view class="hero-subtitle">记录每一箭的精彩</view>
+  </view>
+
+  <!-- 箭数选择 -->
+  <view class="card">
+    <view class="section-title">每组箭数</view>
+    <view class="stepper">
+      <button class="stepper-btn {{arrowIndex <= 0 ? 'disabled' : ''}}" bindtap="onArrowMinus" disabled="{{arrowIndex <= 0}}">
+        <text>-</text>
+      </button>
+      <view class="stepper-value">{{arrowsPerGroup}} 箭</view>
+      <button class="stepper-btn {{arrowIndex >= arrowOptions.length - 1 ? 'disabled' : ''}}" bindtap="onArrowPlus" disabled="{{arrowIndex >= arrowOptions.length - 1}}">
+        <text>+</text>
+      </button>
+    </view>
+    <view class="option-hint">可选：3 / 5 / 6 / 9 / 12</view>
+  </view>
+
+  <!-- 目标分数 -->
+  <view class="card">
+    <view class="section-title">目标分数</view>
+    <view class="stepper">
+      <button class="stepper-btn {{targetScore <= 1 ? 'disabled' : ''}}" bindtap="onScoreMinus" disabled="{{targetScore <= 1}}">
+        <text>-</text>
+      </button>
+      <view class="stepper-value" bindtap="onScoreTap">{{targetScore}} 分</view>
+      <button class="stepper-btn" bindtap="onScorePlus">
+        <text>+</text>
+      </button>
+    </view>
+    <view class="option-hint">点击数字可直接输入</view>
+  </view>
+
+  <!-- 记分规则说明 -->
+  <view class="card">
+    <view class="section-title">记分规则</view>
+    <view class="rules">
+      <view class="rule-row"><text class="score-badge score-X">X</text><text class="rule-text">总分 +1</text></view>
+      <view class="rule-row"><text class="score-badge score-10">10</text><text class="rule-text">总分 +0</text></view>
+      <view class="rule-row"><text class="score-badge score-9">9</text><text class="rule-text">总分 -1</text></view>
+      <view class="rule-row"><text class="score-badge score-8">8</text><text class="rule-text">总分 -3</text></view>
+      <view class="rule-row"><text class="score-badge score-7">7</text><text class="rule-text">总分 -4</text></view>
+      <view class="rule-row"><text class="score-badge score-6">6</text><text class="rule-text">总分 -6</text></view>
+      <view class="rule-row"><text class="score-badge score-5">5</text><text class="rule-text">总分 -7</text></view>
+      <view class="rule-row"><text class="score-badge score-M">M</text><text class="rule-text">本组归 0</text></view>
+    </view>
+  </view>
+
+  <!-- 开始按钮 -->
+  <view class="start-section">
+    <button class="btn-primary start-btn" bindtap="onStart">开 始 训 练</button>
+  </view>
+</view>
+
+<!-- 分数输入弹窗 -->
+<view class="modal-mask" wx:if="{{showInputModal}}" bindtap="onInputCancel">
+  <view class="modal-content" catchtap="stopPropagation">
+    <view class="modal-title">设置目标分数</view>
+    <input class="modal-input" type="number" value="{{inputScore}}" bindinput="onInputChange" focus="{{showInputModal}}" />
+    <view class="modal-buttons">
+      <button class="btn-secondary modal-btn" bindtap="onInputCancel">取消</button>
+      <button class="btn-primary modal-btn" bindtap="onInputConfirm">确定</button>
+    </view>
+  </view>
+</view>

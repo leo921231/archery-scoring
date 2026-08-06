@@ -1,0 +1,75 @@
+<!--pages/session-detail/session-detail.wxml-->
+<view class="detail-page" wx:if="{{!loading && session}}">
+
+  <!-- 顶部概览卡片 -->
+  <view class="overview-card">
+    <view class="overview-bg"></view>
+    <view class="overview-content">
+      <view class="overview-date">{{session.date}}</view>
+      <view class="overview-meta">{{session.created_at}}</view>
+      <view class="overview-scores">
+        <view class="overview-item">
+          <view class="ov-num">{{session.total_score}}</view>
+          <view class="ov-label">总得分</view>
+        </view>
+        <view class="overview-divider"></view>
+        <view class="overview-item">
+          <view class="ov-num">{{session.target_score}}</view>
+          <view class="ov-label">目标分数</view>
+        </view>
+        <view class="overview-divider"></view>
+        <view class="overview-item">
+          <view class="ov-num">{{session.total_arrows}}</view>
+          <view class="ov-label">总箭数</view>
+        </view>
+      </view>
+      <view class="overview-result">
+        <text wx:if="{{session.total_score >= session.target_score}}" class="result good">
+          🎯 超出目标 +{{session.total_score - session.target_score}} 分！
+        </text>
+        <text wx:else class="result normal">
+          距离目标还差 {{session.total_score - session.target_score}} 分
+        </text>
+      </view>
+      <view class="overview-submeta">
+        <text class="sub-tag">每组 {{session.arrows_per_group}} 箭</text>
+        <text class="sub-tag">共 {{groups.length}} 组</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 各组详情 -->
+  <view class="section-title">各组明细</view>
+
+  <view class="groups-list">
+    <view wx:for="{{groups}}" wx:key="id" class="group-card">
+      <view class="group-header">
+        <view class="group-title">第 {{item.group_index}} 组</view>
+        <view class="group-total {{item.group_score > 0 ? 'positive' : item.group_score < 0 ? 'negative' : 'zero'}}">
+          {{item.group_score > 0 ? '+' : ''}}{{item.group_score}}
+        </view>
+      </view>
+      <view class="group-arrows">
+        <view wx:for="{{item.scores}}" wx:for-item="arrow" wx:key="index" class="arrow-tag score-{{arrow}}">
+          {{arrow}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{groups.length === 0}}" class="empty-groups">
+    <view class="empty-icon">📝</view>
+    <view class="empty-text">本次训练暂无已记录的箭组</view>
+  </view>
+
+  <!-- 删除按钮 -->
+  <view class="delete-section">
+    <button class="btn-danger delete-btn" bindtap="onDelete">删除本次训练记录</button>
+  </view>
+
+</view>
+
+<view wx:if="{{loading}}" class="loading-page">
+  <view class="loading-spinner"></view>
+  <view class="loading-text">加载中...</view>
+</view>

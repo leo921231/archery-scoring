@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  archery-backend:
+    build: ./backend
+    container_name: archery-scoring-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      # 将数据库文件挂载到宿主机，便于群晖备份
+      - ./backend/data:/app/data
+    environment:
+      - PORT=3000
+      - DB_PATH=/app/data/archery.db
+    networks:
+      - archery-network
+
+networks:
+  archery-network:
+    driver: bridge

@@ -1,0 +1,93 @@
+<!--pages/calendar/calendar.wxml-->
+<view class="calendar-page">
+
+  <!-- 顶部年月切换 -->
+  <view class="calendar-header card">
+    <view class="month-nav">
+      <view class="nav-btn" bindtap="onPrevMonth">‹</view>
+      <view class="month-title">
+        <text class="year">{{currentYear}}年</text>
+        <text class="month">{{monthNames[currentMonth - 1]}}</text>
+      </view>
+      <view class="nav-btn" bindtap="onNextMonth">›</view>
+    </view>
+    <view class="today-btn" bindtap="onGoToday">今天</view>
+  </view>
+
+  <!-- 日历主体 -->
+  <view class="calendar-card card">
+    <!-- 星期标题 -->
+    <view class="weekdays">
+      <view wx:for="{{weekDays}}" wx:key="*this" class="weekday {{index === 0 || index === 6 ? 'weekend' : ''}}">{{item}}</view>
+    </view>
+    <!-- 日期格子 -->
+    <view class="days-grid">
+      <block wx:for="{{calendarDays}}" wx:key="index">
+        <view
+          wx:if="{{!item.isEmpty}}"
+          class="day-cell {{item.isToday ? 'today' : ''}} {{selectedDate === item.dateStr ? 'selected' : ''}} {{calendarData[item.day] ? 'has-data' : ''}}"
+          data-date="{{item.dateStr}}"
+          bindtap="onDayTap"
+        >
+          <view class="day-number">{{item.day}}</view>
+          <view wx:if="{{calendarData[item.day]}}" class="day-info">
+            <view class="day-arrows">{{calendarData[item.day].total_arrows}}箭</view>
+          </view>
+        </view>
+        <view wx:else class="day-cell empty"></view>
+      </block>
+    </view>
+    <!-- 图例 -->
+    <view class="legend">
+      <view class="legend-item"><view class="legend-dot has-data"></view>有训练记录</view>
+      <view class="legend-item"><view class="legend-dot today"></view>今天</view>
+      <view class="legend-item"><view class="legend-dot selected"></view>已选中</view>
+    </view>
+  </view>
+
+  <!-- 选中日期的训练列表（底部弹出） -->
+  <view wx:if="{{showDetail}}" class="session-panel" catchtap="stopPropagation">
+    <view class="panel-header">
+      <view class="panel-title">
+        <text class="panel-date">{{selectedDate}}</text>
+        <text class="panel-count">共 {{selectedDateSessions.length}} 次训练</text>
+      </view>
+      <view class="panel-close" bindtap="onCloseDetail">×</view>
+    </view>
+
+    <scroll-view class="session-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+      <view wx:if="{{selectedDateSessions.length === 0}}" class="empty-tip">
+        <view class="empty-icon">🎯</view>
+        <view class="empty-text">当天暂无训练记录</view>
+      </view>
+
+      <view wx:else class="session-list">
+        <view
+          wx:for="{{selectedDateSessions}}"
+          wx:key="id"
+          class="session-item"
+          data-id="{{item.id}}"
+          bindtap="onSessionTap"
+        >
+          <view class="session-info">
+            <view class="session-main">
+              <text class="session-time">{{item.created_at}}</text>
+              <view class="session-tags">
+                <text class="tag">{{item.arrows_per_group}}箭/组</text>
+                <text class="tag">{{item.group_count}}组</text>
+                <text class="tag">{{item.total_arrows}}支箭</text>
+              </view>
+            </view>
+            <view class="session-score-block">
+              <view class="score-label">总分</view>
+              <view class="score-value {{item.total_score >= item.target_score ? 'good' : 'normal'}}">{{item.total_score}}</view>
+              <view class="score-target">目标 {{item.target_score}}</view>
+            </view>
+          </view>
+          <view class="session-arrow">›</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+  <view wx:if="{{showDetail}}" class="mask" bindtap="onCloseDetail"></view>
+</view>
